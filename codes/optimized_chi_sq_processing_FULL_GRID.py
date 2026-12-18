@@ -45,7 +45,7 @@ except ImportError:
     print("tqdm not found. Install with: pip install tqdm")
 
 # set OG data dir
-model_data_dir = '/Users/alex/BRISTOL/recent_stuff_from_nodes/files_for_transfer'
+model_data_dir = 'LOCATION_OF_THE_MODEL_GRID'
 print('Model grid data dir', model_data_dir)
 
 FLOAT64 = 8
