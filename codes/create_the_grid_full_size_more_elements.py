@@ -1,6 +1,8 @@
 print('Creating Massive Model Array for Accretion Model Grid')
 print()
 print('collecting packages...')
+
+import os
 import numpy as np
 import pandas as pd
 import re
@@ -259,27 +261,27 @@ def get_surf_abunds(surf_data,heavy_yields,asplund_heavy,scaled_asplund_heavy):
     Al = (surf_data[22] + surf_data[23] + surf_data[24])
     Si = (surf_data[25] + surf_data[26] + surf_data[27]) 
     # compute model abundances from AGB yields and asplund mass fractions using arbritrarium (surf_data[30]) 
-    Ca = (surf_data[30] * heavy_yields[0]) + ((1 - surf_data[30]) * scaled_asplund_heavy[0])
-    Fe = (surf_data[30] * heavy_yields[1]) + ((1 - surf_data[30]) * scaled_asplund_heavy[1])
-    Rb = (surf_data[30] * heavy_yields[2]) + ((1 - surf_data[30]) * scaled_asplund_heavy[2])
-    Sr = (surf_data[30] * heavy_yields[3]) + ((1 - surf_data[30]) * scaled_asplund_heavy[3])
-    Y  = (surf_data[30] * heavy_yields[4]) + ((1 - surf_data[30]) * scaled_asplund_heavy[4])
-    Zr = (surf_data[30] * heavy_yields[5]) + ((1 - surf_data[30]) * scaled_asplund_heavy[5])
-    Nb = (surf_data[30] * heavy_yields[6]) + ((1 - surf_data[30]) * scaled_asplund_heavy[6])
-    Mo = (surf_data[30] * heavy_yields[7]) + ((1 - surf_data[30]) * scaled_asplund_heavy[7])
-    Ru = (surf_data[30] * heavy_yields[8]) + ((1 - surf_data[30]) * scaled_asplund_heavy[8])
-    Ba = (surf_data[30] * heavy_yields[9]) + ((1 - surf_data[30]) * scaled_asplund_heavy[9])
-    La = (surf_data[30] * heavy_yields[10]) + ((1 - surf_data[30]) * scaled_asplund_heavy[10])
-    Ce = (surf_data[30] * heavy_yields[11]) + ((1 - surf_data[30]) * scaled_asplund_heavy[11])
-    Pr = (surf_data[30] * heavy_yields[12]) + ((1 - surf_data[30]) * scaled_asplund_heavy[12])
-    Nd = (surf_data[30] * heavy_yields[13]) + ((1 - surf_data[30]) * scaled_asplund_heavy[13])
-    Sm = (surf_data[30] * heavy_yields[14]) + ((1 - surf_data[30]) * scaled_asplund_heavy[14])
-    Eu = (surf_data[30] * heavy_yields[15]) + ((1 - surf_data[30]) * scaled_asplund_heavy[15])
-    Dy = (surf_data[30] * heavy_yields[16]) + ((1 - surf_data[30]) * scaled_asplund_heavy[16]) 
-    Pb = (surf_data[30] * heavy_yields[17]) + ((1 - surf_data[30]) * scaled_asplund_heavy[17])
+    Ca = (surf_data[30] * heavy_yields[0]) + ((1 - surf_data[30]) * scaled_asplund_heavy[7])
+    Fe = (surf_data[30] * heavy_yields[1]) + ((1 - surf_data[30]) * scaled_asplund_heavy[8])
+    Rb = (surf_data[30] * heavy_yields[2]) + ((1 - surf_data[30]) * scaled_asplund_heavy[9])
+    Sr = (surf_data[30] * heavy_yields[3]) + ((1 - surf_data[30]) * scaled_asplund_heavy[10])
+    Y  = (surf_data[30] * heavy_yields[4]) + ((1 - surf_data[30]) * scaled_asplund_heavy[11])
+    Zr = (surf_data[30] * heavy_yields[5]) + ((1 - surf_data[30]) * scaled_asplund_heavy[12])
+    Nb = (surf_data[30] * heavy_yields[6]) + ((1 - surf_data[30]) * scaled_asplund_heavy[13])
+    Mo = (surf_data[30] * heavy_yields[7]) + ((1 - surf_data[30]) * scaled_asplund_heavy[14])
+    Ru = (surf_data[30] * heavy_yields[8]) + ((1 - surf_data[30]) * scaled_asplund_heavy[15])
+    Ba = (surf_data[30] * heavy_yields[9]) + ((1 - surf_data[30]) * scaled_asplund_heavy[16])
+    La = (surf_data[30] * heavy_yields[10]) + ((1 - surf_data[30]) * scaled_asplund_heavy[17])
+    Ce = (surf_data[30] * heavy_yields[11]) + ((1 - surf_data[30]) * scaled_asplund_heavy[18])
+    Pr = (surf_data[30] * heavy_yields[12]) + ((1 - surf_data[30]) * scaled_asplund_heavy[19])
+    Nd = (surf_data[30] * heavy_yields[13]) + ((1 - surf_data[30]) * scaled_asplund_heavy[20])
+    Sm = (surf_data[30] * heavy_yields[14]) + ((1 - surf_data[30]) * scaled_asplund_heavy[21])
+    Eu = (surf_data[30] * heavy_yields[15]) + ((1 - surf_data[30]) * scaled_asplund_heavy[22])
+    Dy = (surf_data[30] * heavy_yields[16]) + ((1 - surf_data[30]) * scaled_asplund_heavy[23]) 
+    Pb = (surf_data[30] * heavy_yields[17]) + ((1 - surf_data[30]) * scaled_asplund_heavy[24])
 
     # convert to square bracket abundances using asplund solar values
-    C_Fe  = np.log10( C / Fe) - np.log10(asplund_heavy[0] / asplund_heavy[8])
+    C_Fe = np.log10(C / Fe) - np.log10(asplund_heavy[0] / asplund_heavy[8])
     N_Fe = np.log10(N / Fe) - np.log10(asplund_heavy[1] / asplund_heavy[8])
     O_Fe = np.log10(O / Fe) - np.log10(asplund_heavy[2] / asplund_heavy[8])
     Na_Fe = np.log10(Na / Fe) - np.log10(asplund_heavy[3] / asplund_heavy[8])
@@ -362,6 +364,10 @@ for i,(plot_file,surf_file) in enumerate(zip(list_plot_files,list_surf_files)):
     a,b,c,d = unique[0].index(metalZ),unique[1].index(AGB_mass),unique[2].index(init_mass),unique[3].index(final_mass)
     # extract evo track / model data
     #acc_data = np.genfromtxt(data_dir+plot_file,dtype=np.float32); acc_data = acc_data.T
+    # check if plot_file exists
+    if not os.path.exists(data_dir+plot_file):
+        print(plot_file,'does not exist')
+        continue
     acc_data = read_plot_file_formatted(data_dir+plot_file); acc_data = acc_data.T
     surf_data = np.genfromtxt(data_dir+surf_file,dtype=np.float32); surf_data = surf_data.T
     #print(np.shape(acc_data))
